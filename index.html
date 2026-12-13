@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Inglês Fluente C1 - Treino diário de 30 minutos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --surface:#ffffff; --surface2:#e6edf6; --ink:#12233f; --muted:#53657d;
+  --navy:#0f2040; --navy2:#17335f; --gold:#c4912a; --gold-soft:#f7ead0; --teal:#0e7c7b;
+  --teal-soft:#dff2f1; --lilac:#7c6bb3; --lilac-soft:#ece8f7; --danger:#b3261e; --danger-soft:#fbe9e7;
+  --ok:#177245; --line:#d3deeb; --radius:18px; --shadow:0 10px 30px rgba(15,32,64,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a1424; --surface:#12233f; --surface2:#182d4f; --ink:#eef3fb; --muted:#a9bcd4;
+    --navy:#0a1830; --navy2:#12294d; --gold:#e0aa3e; --gold-soft:#3a2f14; --teal:#3ec6c2;
+    --teal-soft:#123a3c; --lilac:#b3a6e0; --lilac-soft:#2a2450; --danger:#ff9d94; --danger-soft:#45201d;
+    --ok:#6fd598; --line:#2a4066; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:16px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.18;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 68%,#1d4a6b 100%);color:#fff;padding:34px 0 26px;margin-bottom:0}
+.hero .wrap{padding-bottom:0}
+.hero .kicker{color:#f0c76a;font-weight:700;letter-spacing:.04em;font-size:.86rem;text-transform:uppercase;margin:0 0 8px}
+.hero h1{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:760px}
+.hero p.lead{color:#d7e3f4;max-width:720px;margin:12px 0 18px;font-size:1.05rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:.92rem}
+.pill strong{color:#f0c76a}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px}
+.tabs-inner{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
+.tab{flex:1 1 auto;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-weight:700;color:var(--muted)}
+@media(max-width:560px){.tab{flex:1 1 30%;padding:9px 6px;font-size:.92rem}}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){.tab[aria-selected="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold)}}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:1.3rem;margin-bottom:6px}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface);padding:10px 18px;font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#04282a}}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+@media (prefers-color-scheme: dark){.btn.gold{color:#1a1405}}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tag{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.82rem;font-weight:700;background:var(--teal-soft);color:var(--teal)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.tag.lilac{background:var(--lilac-soft);color:var(--lilac)}
+.tag.danger{background:var(--danger-soft);color:var(--danger)}
+.today-theme{font-family:Sora,sans-serif;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:700;margin:8px 0}
+.en-prompt{background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:1.05rem;margin:12px 0}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:14px}
+.week-day{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--surface)}
+.week-day.today{border-color:var(--gold);background:var(--gold-soft)}
+.week-day .d{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.week-day.today .d{color:var(--gold)}
+.phase{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.phase.current{border-color:var(--teal);background:var(--teal-soft)}
+.progress-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:999px;transition:width .4s}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:var(--surface);font-size:.86rem;color:var(--muted)}
+.step .n{font-family:Sora,sans-serif;font-weight:800;font-size:1.05rem;display:block}
+.step.active{border-color:var(--teal);color:var(--ink);background:var(--teal-soft)}
+.step.done{border-color:var(--gold);color:var(--ink)}
+@media(max-width:560px){.step{font-size:.74rem;padding:8px 4px}}
+.timer{font-family:Sora,sans-serif;font-size:clamp(2.6rem,9vw,4rem);font-weight:800;text-align:center;letter-spacing:.02em;margin:6px 0 0}
+.timer-label{text-align:center;color:var(--muted);margin-bottom:8px}
+.stage-panel{display:none}
+.stage-panel.active{display:block}
+.chunk-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;background:var(--surface)}
+.chunk-en{font-family:Sora,sans-serif;font-size:1.15rem;font-weight:700}
+.chunk-pt{color:var(--muted)}
+.review-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.review-row .btn{flex:1 1 140px}
+.shadowing-text{font-size:1.12rem;line-height:1.75;background:var(--surface2);border-radius:14px;padding:18px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.92rem}
+.chip.added{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:700}
+label.field{display:block;font-weight:700;margin:14px 0 6px}
+input[type="text"],input[type="password"],input[type="date"],input[type="search"],select,textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:11px 14px;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:460px;overflow-y:auto;padding-right:4px}
+.msg{max-width:88%;padding:12px 15px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.msg.coach{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+@media (prefers-color-scheme: dark){.msg.me{color:#04282a}}
+.msg .who{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.75;display:block;margin-bottom:3px}
+.notice{border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--gold-soft)}
+.notice.teal{background:var(--teal-soft)}
+.notice.danger{background:var(--danger-soft);color:var(--danger)}
+.notice:empty{display:none}
+.stat-num{font-family:Sora,sans-serif;font-size:2rem;font-weight:800}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:16px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:52px;background:linear-gradient(180deg,var(--gold),var(--teal));border-radius:8px 8px 0 0;min-height:4px}
+.bar-col .lab{font-size:.78rem;color:var(--muted);text-align:center}
+.bar-col .val{font-size:.82rem;font-weight:700}
+details.history{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;background:var(--surface)}
+details.history summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+details.history pre{white-space:pre-wrap;font-family:inherit;background:var(--surface2);border-radius:10px;padding:12px;font-size:.94rem}
+.search-row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media(max-width:560px){.search-row{grid-template-columns:1fr}}
+.empty{text-align:center;padding:28px 16px;color:var(--muted)}
+a{color:var(--teal);font-weight:700}
+footer{color:var(--muted);font-size:.9rem;text-align:center;padding:10px 16px 26px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Inglês fluente C1 - 30 minutos por dia</p>
+    <h1>Fale por 30 minutos e ative o inglês que você já entende.</h1>
+    <p class="lead">Você já compreende em nível B2 para C1. O treino aqui não é gramática nova: é transformar repertório passivo em blocos prontos de fala, todo dia, em voz alta.</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="tabs" aria-label="Seções do app">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-view="hoje" aria-selected="true">Hoje</button>
+    <button class="tab" role="tab" data-view="sessao" aria-selected="false">Sessão de 30 min</button>
+    <button class="tab" role="tab" data-view="chunks" aria-selected="false">Chunks</button>
+    <button class="tab" role="tab" data-view="progresso" aria-selected="false">Progresso</button>
+    <button class="tab" role="tab" data-view="ajustes" aria-selected="false">Ajustes</button>
+  </div>
+</nav>
+
+<!-- HOJE -->
+<section class="view active" id="view-hoje">
+  <div class="card" id="todayCard"></div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Como funciona a sessão</h2>
+      <p class="muted">A estrutura é sempre a mesma. O que muda é o tema do dia. Pelo menos 20 dos 30 minutos são falando em voz alta.</p>
+      <div class="phase"><strong>1. Recuperação - 5 min</strong><br><span class="muted">Fale uma frase nova com cada chunk de ontem, sem olhar a tradução.</span></div>
+      <div class="phase"><strong>2. Shadowing - 8 min</strong><br><span class="muted">Ouça e repita junto, imitando ritmo, entonação e ligação entre as palavras.</span></div>
+      <div class="phase"><strong>3. Fala com o coach - 14 min</strong><br><span class="muted">Só em inglês, sem parar para corrigir. Correção só no final.</span></div>
+      <div class="phase"><strong>4. Registro - 3 min</strong><br><span class="muted">No máximo 5 itens: erros repetidos e chunks novos. Eles são o aquecimento de amanhã.</span></div>
+      <div class="btn-row"><button class="btn primary" data-goto="sessao">Começar a sessão de hoje</button></div>
+    </div>
+    <div class="card">
+      <h2>Suas metas</h2>
+      <div id="goalsBox"></div>
+      <div class="notice teal small">Regra de ouro: ler em silêncio não conta como treino de fala. Se travou, reformule em inglês e siga. Não volte ao português no meio da frase.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>A semana tipo</h2>
+    <p class="muted">Cada dia treina uma situação real da sua vida profissional.</p>
+    <div class="week-grid" id="weekGrid"></div>
+  </div>
+  <div class="card">
+    <h2>As fases do plano</h2>
+    <div id="phasesBox"></div>
+  </div>
+</section>
+
+<!-- SESSAO -->
+<section class="view" id="view-sessao">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <h2 id="sessionTitle">Sessão de hoje</h2>
+      <span class="tag gold" id="sessionThemeTag"></span>
+    </div>
+    <p class="muted" id="sessionIntro"></p>
+    <div class="stepper" id="stepper"></div>
+    <div class="timer" id="timerDisplay">05:00</div>
+    <div class="timer-label" id="timerLabel">Etapa 1 de 4 - Recuperação de chunks</div>
+    <div class="progress-track"><div class="progress-fill" id="sessionProgress" style="width:0%"></div></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn primary" id="btnTimerToggle">Iniciar cronômetro</button>
+      <button class="btn" id="btnSkipStage">Pular etapa</button>
+      <button class="btn danger" id="btnEndSession">Encerrar e salvar parcial</button>
+    </div>
+    <div class="notice" id="sessionNotice" role="status"></div>
+
+    <!-- Etapa 1 -->
+    <div class="stage-panel" id="stage1">
+      <h3>Etapa 1 - Recuperação (5 min)</h3>
+      <p class="muted">Para cada chunk, fale uma frase nova em voz alta antes de revelar a tradução. Depois marque como foi. Isso alimenta a repetição espaçada.</p>
+      <div id="recoveryList"></div>
+    </div>
+
+    <!-- Etapa 2 -->
+    <div class="stage-panel" id="stage2">
+      <h3>Etapa 2 - Shadowing (8 min)</h3>
+      <p class="muted">Ouça uma vez. Depois repita junto com a voz, imitando ritmo e entonação. Use a versão devagar para destravar trechos difíceis e volte à normal.</p>
+      <div class="shadowing-text" id="shadowingText" lang="en"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnSpeakNormal">Ouvir normal</button>
+        <button class="btn" id="btnSpeakSlow">Ouvir devagar</button>
+        <button class="btn" id="btnSpeakStop">Parar voz</button>
+      </div>
+      <p class="small muted" style="margin-top:16px">Expressões úteis deste texto. Toque para guardar no seu banco de chunks:</p>
+      <div class="chip-row" id="shadowingChips"></div>
+    </div>
+
+    <!-- Etapa 3 -->
+    <div class="stage-panel" id="stage3">
+      <h3>Etapa 3 - Fala com o coach (14 min)</h3>
+      <label class="field" for="coachMode">Modo da conversa</label>
+      <select id="coachMode">
+        <option value="conversa">Conversa guiada</option>
+        <option value="entrevista">Entrevista</option>
+        <option value="reuniao">Reunião de negócios</option>
+        <option value="argumentacao">Argumentação</option>
+        <option value="negociacao">Negociação</option>
+        <option value="apresentacao">Apresentação com perguntas</option>
+      </select>
+      <div class="en-prompt" lang="en" id="coachPrompt"></div>
+      <div id="coachNoKey"></div>
+      <div id="coachArea">
+        <div class="chat" id="chatBox" aria-live="polite"></div>
+        <label class="field" for="chatInput">Sua fala em inglês (digite ou use o microfone)</label>
+        <textarea id="chatInput" lang="en" placeholder="Speak or type in English here..."></textarea>
+        <div class="btn-row">
+          <button class="btn" id="btnMic">Falar no microfone</button>
+          <button class="btn primary" id="btnSendChat">Enviar ao coach</button>
+          <button class="btn gold" id="btnFeedback">Pedir correção final</button>
+        </div>
+        <p class="small muted" id="micHint"></p>
+        <div class="notice" id="coachNotice" role="status"></div>
+        <div id="feedbackBox"></div>
+      </div>
+    </div>
+
+    <!-- Etapa 4 -->
+    <div class="stage-panel" id="stage4">
+      <h3>Etapa 4 - Registro de correção (3 min)</h3>
+      <p class="muted">Anote no máximo 5 itens: os erros que se repetem e os chunks novos de hoje. Mais que isso vira lista morta.</p>
+      <label class="field" for="sessionNotes">Seus até 5 itens (um por linha)</label>
+      <textarea id="sessionNotes" placeholder="Ex.: I said &quot;discuss about&quot; - o certo é só &quot;discuss&quot;"></textarea>
+      <div class="grid2">
+        <div>
+          <label class="field" for="newChunkEn">Chunk novo em inglês</label>
+          <input type="text" id="newChunkEn" lang="en" placeholder="What drove the improvement was...">
+        </div>
+        <div>
+          <label class="field" for="newChunkPt">Significado em português</label>
+          <input type="text" id="newChunkPt" placeholder="o que impulsionou a melhora foi...">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnAddChunkStage4">Guardar chunk</button>
+        <button class="btn primary" id="btnFinishSession">Concluir sessão e salvar</button>
+      </div>
+      <div class="notice teal" id="stage4Notice" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHUNKS -->
+<section class="view" id="view-chunks">
+  <div class="card">
+    <h2>Banco de chunks</h2>
+    <p class="muted">Blocos prontos de fala, não palavras soltas. A revisão espaçada traz de volta cada chunk na hora certa: quanto mais natural ele sai, mais longe vai a próxima revisão.</p>
+    <div id="chunkStats"></div>
+    <div class="search-row" style="margin-top:14px">
+      <input type="search" id="chunkSearch" placeholder="Buscar chunk ou significado..." aria-label="Buscar chunk">
+      <select id="chunkFilter" aria-label="Filtrar chunks">
+        <option value="todos">Todos</option>
+        <option value="revisar">Para revisar hoje</option>
+        <option value="ativos">Ativos</option>
+        <option value="dominados">Dominados</option>
+      </select>
+    </div>
+    <div id="chunkList"></div>
+  </div>
+  <div class="card">
+    <h2>Adicionar chunk</h2>
+    <div class="grid2">
+      <div>
+        <label class="field" for="addChunkEn">Em inglês</label>
+        <input type="text" id="addChunkEn" lang="en" placeholder="It comes down to...">
+      </div>
+      <div>
+        <label class="field" for="addChunkPt">Significado</label>
+        <input type="text" id="addChunkPt" placeholder="no fim, se resume a...">
+      </div>
+    </div>
+    <label class="field" for="addChunkExample">Frase sua de exemplo (opcional)</label>
+    <input type="text" id="addChunkExample" lang="en" placeholder="It comes down to margin, not just volume.">
+    <div class="btn-row"><button class="btn primary" id="btnAddChunk">Adicionar ao banco</button></div>
+    <div class="notice teal" id="chunkNotice" role="status"></div>
+  </div>
+</section>
+
+<!-- PROGRESSO -->
+<section class="view" id="view-progresso">
+  <div class="grid3" id="progressStats"></div>
+  <div class="card">
+    <h2>Minutos nos últimos 7 dias</h2>
+    <p class="muted small">Meta diária: 30 minutos. Constância vence intensidade.</p>
+    <div class="chart" id="weekChart"></div>
+  </div>
+  <div class="card">
+    <h2>Histórico de sessões</h2>
+    <p class="muted small">Toque numa sessão para ver transcrição, correção do coach e suas anotações.</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<!-- AJUSTES -->
+<section class="view" id="view-ajustes">
+  <div class="card">
+    <h2>Coach Gemini</h2>
+    <p class="muted">O coach usa a sua chave gratuita da API do Gemini, criada no Google AI Studio com a sua conta Google. Sem a chave, a sessão guiada, o shadowing e os chunks funcionam normalmente, com prompts internos.</p>
+    <ol class="muted">
+      <li>Abra o <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio - chaves de API</a> e entre com sua conta Google.</li>
+      <li>Clique em criar chave de API e copie a chave.</li>
+      <li>Cole a chave aqui embaixo e toque em salvar. Nunca cole a chave em chat, e-mail ou rede social.</li>
+    </ol>
+    <div class="notice small"><strong>Aviso importante:</strong> esta é uma página pública e a chave fica guardada só no localStorage deste navegador. Use só nos seus aparelhos e, se possível, restrinja a chave à Gemini API no Google AI Studio. A chave só é enviada para a API do Google, para nenhum outro lugar.</div>
+    <label class="field" for="apiKeyInput">Chave da API do Gemini</label>
+    <input type="password" id="apiKeyInput" autocomplete="off" placeholder="Cole sua chave aqui">
+    <p class="small muted" id="apiKeyStatus"></p>
+    <label class="field" for="modelInput">Modelo</label>
+    <input type="text" id="modelInput" value="gemini-3.8-flash">
+    <div class="btn-row">
+      <button class="btn primary" id="btnSaveKey">Salvar chave e modelo</button>
+      <button class="btn" id="btnTestKey">Testar conexão</button>
+      <button class="btn danger" id="btnDeleteKey">Apagar chave</button>
+    </div>
+    <div class="notice" id="keyNotice" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Seu plano</h2>
+    <label class="field" for="startDateInput">Data de início do plano</label>
+    <input type="date" id="startDateInput">
+    <p class="small muted">As fases e o dia do plano são calculados a partir desta data. As metas seguem fixas: fluência até 13/03/2027 e C1 consolidado até 13/06/2027.</p>
+    <div class="btn-row"><button class="btn primary" id="btnSaveStart">Salvar data de início</button></div>
+    <div class="notice teal" id="startNotice" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Seus dados ficam neste navegador</h2>
+    <p class="muted">Como esta versão é uma página pública sem servidor, todo o seu estado - progresso, chunks, histórico e configurações - fica guardado só no localStorage deste navegador, neste aparelho. Nada é enviado para servidor nenhum, exceto suas mensagens ao coach, que vão direto para a API do Google com a sua chave.</p>
+    <p class="muted">Se você limpar os dados do navegador ou trocar de aparelho, o progresso não vai junto. Por isso, exporte um backup de vez em quando. O backup <strong>não</strong> inclui sua chave do Gemini, por segurança: no aparelho novo, cole a chave de novo aqui nos Ajustes.</p>
+    <div class="btn-row">
+      <button class="btn primary" id="btnExport">Exportar backup em JSON</button>
+      <label class="btn" for="importFile" style="min-height:44px">Importar backup</label>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    </div>
+    <div class="notice" id="backupNotice" role="status"></div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+    <h3>Recomeçar do zero</h3>
+    <p class="muted small">Apaga progresso, chunks, histórico e a chave deste navegador, e volta aos 10 chunks iniciais do plano. Exporte um backup antes, se quiser guardar.</p>
+    <div class="btn-row"><button class="btn danger" id="btnReset">Apagar tudo e recomeçar</button></div>
+  </div>
+</section>
+</div>
+
+<footer>Treino diário de fala em inglês - B2 para C1, 30 minutos por dia.<br>Seus dados ficam só neste navegador. Exporte um backup nos Ajustes para trocar de aparelho.</footer>
+<script>
+"use strict";
+/* ============ Dados do plano ============ */
+var WEEK = [
+  {day:"Segunda", theme:"Sua história profissional", mode:"entrevista",
+   desc:"Conte um resultado seu em formato STAR: situação, tarefa, ação e resultado, como numa entrevista.",
+   prompt:"Tell me about a result you are proud of. Start with the situation, then what you did, and finish with the numbers.",
+   shadow:"When I look back at that quarter, what stands out is not the result itself, but how the team got there. We started with a clear bottleneck, we tested small changes every week, and we shared the numbers openly. That said, the hardest part was not the strategy. It was keeping everyone aligned when the pressure went up.",
+   shadowChunks:[["When I look back at that quarter...","olhando para aquele trimestre..."],["what stands out is...","o que se destaca é..."],["keeping everyone aligned","manter todo mundo alinhado"]]},
+  {day:"Terça", theme:"Reunião de negócios", mode:"reuniao",
+   desc:"Apresente números de e-commerce ou logística, defenda uma decisão e responda a objeções.",
+   prompt:"Walk me through last month's numbers. What drove the change in conversion, and what would you do next?",
+   shadow:"To put it into perspective, traffic grew by eight percent, but conversion is where the real story is. We saw a double-digit increase in mobile orders after we simplified checkout. The trade-off is clear: a faster checkout helps volume, but we need to watch margin and returns just as closely.",
+   shadowChunks:[["where the real story is","onde está a história de verdade"],["just as closely","com o mesmo cuidado"],["a faster checkout helps volume","um checkout mais rápido ajuda o volume"]]},
+  {day:"Quarta", theme:"Opinião e argumentação", mode:"argumentacao",
+   desc:"Defenda um ponto de vista sobre liderança, livros ou comportamento, com prós, contras e conclusão.",
+   prompt:"What is the central idea of Essentialism, and where do you disagree with it, if anywhere?",
+   shadow:"The way I see it, focus is not about doing less for the sake of it. It is about choosing deliberately, so your energy goes to what actually matters. Some people argue that saying no closes doors. I would push back on that, because a clear no protects the quality of every yes.",
+   shadowChunks:[["for the sake of it","só por fazer"],["choosing deliberately","escolher de forma deliberada"],["a clear no protects...","um não claro protege..."]]},
+  {day:"Quinta", theme:"Simulação de entrevista", mode:"entrevista",
+   desc:"Perguntas comportamentais e técnicas, com aprofundamentos inesperados.",
+   prompt:"Tell me about yourself and your career. Then be ready: I will follow up on the hardest decision you mention.",
+   shadow:"My background combines e-commerce, logistics and data, which means I tend to look at the whole journey, from the first click to the final delivery. Looking back, what I would do differently is ask for feedback earlier. It is not so much about being right, it is about learning faster than the market changes.",
+   shadowChunks:[["which means I tend to...","o que significa que eu tendo a..."],["from the first click to the final delivery","do primeiro clique à entrega final"],["learning faster than the market changes","aprender mais rápido do que o mercado muda"]]},
+  {day:"Sexta", theme:"Problema e negociação", mode:"negociacao",
+   desc:"Resolva um caso real: atraso, queda de conversão ou conflito de time, negociando prazos, orçamento e prioridades.",
+   prompt:"Conversion dropped twelve percent this week and your director wants answers today. What do you check first, and what do you propose?",
+   shadow:"Before we jump to conclusions, let us separate what we know from what we are assuming. The main bottleneck seems to be delivery time in two regions. If we can agree on priorities for the next two weeks, I am confident we can recover most of the gap without hurting margin.",
+   shadowChunks:[["Before we jump to conclusions...","antes de tirar conclusões precipitadas..."],["what we know from what we are assuming","o que sabemos do que estamos supondo"],["recover most of the gap","recuperar a maior parte da diferença"]]},
+  {day:"Sábado", theme:"Leitura e escrita que viram fala", mode:"conversa",
+   desc:"Leia um artigo curto, resuma em 150 a 200 palavras e depois fale o resumo em voz alta, sem ler.",
+   prompt:"Summarize something you read this week, in your own words. What was the author's main argument, and what is your take on it?",
+   shadow:"What I took from the article is that good decisions rarely come from more information. They come from better questions. The author makes a strong case for slowing down at the start, so you move faster later. That idea stayed with me, because it matches what I have seen in operations.",
+   shadowChunks:[["What I took from the article is...","o que eu tirei do artigo foi..."],["makes a strong case for...","defende bem a ideia de..."],["That idea stayed with me","essa ideia ficou comigo"]]},
+  {day:"Domingo", theme:"Revisão e medição", mode:"conversa",
+   desc:"Refaça a gravação semanal de referência, revise os chunks da semana e compare com a semana anterior.",
+   prompt:"Weekly reference recording: tell me about yourself and your career, for two minutes, without stopping.",
+   shadow:"This week I noticed something small but important: the phrases I reused every day started to come out on their own. I still hesitate on new topics, and that is fine. Fluency, for me, is not speaking without errors. It is recovering quickly and keeping the conversation moving.",
+   shadowChunks:[["started to come out on their own","começaram a sair sozinhas"],["recovering quickly","se recuperar rápido"],["keeping the conversation moving","manter a conversa fluindo"]]}
+];
+var FIRST7 = [
+  "Dia 1 - Linha de base: fale 2 minutos respondendo \"Tell me about yourself and your career\" e 2 minutos sobre \"What was your biggest professional achievement?\". Guarde sem julgar.",
+  "Dia 2 - Trajetória: conte sua história da GM à Whirlpool em 3 minutos, usando os chunks de estrutura.",
+  "Dia 3 - Resultado: apresente os números da Black Friday 2025 como se fosse para um diretor global.",
+  "Dia 4 - Opinião: defenda a ideia central de Essencialismo em inglês, com um exemplo seu.",
+  "Dia 5 - Entrevista: simulação com perguntas comportamentais e aprofundamento.",
+  "Dia 6 - Leitura e escrita: artigo curto, resumo escrito de 150 palavras, depois falado em voz alta.",
+  "Dia 7 - Revisão: refaça a gravação do Dia 1 e compare. Revise os chunks da semana."
+];
+var PHASES = [
+  {name:"Fase 1 - Ativação", weeks:"Semanas 1 a 4", goal:"Destravar e ganhar velocidade, sem obsessão por precisão. Monólogos de 2 a 3 minutos sem parar e chunks de estrutura: abrir, exemplificar, contrastar, concluir."},
+  {name:"Fase 2 - Expansão", weeks:"Semanas 5 a 8", goal:"Mais precisão e repertório C1. Monólogos de 5 minutos, condicionais e voz passiva dentro da fala, collocations de negócios e treino de interrupção e retomada."},
+  {name:"Fase 3 - Sprint de fluência", weeks:"Semanas 9 a 12, até 13/03/2027", goal:"Sustentar conversa profissional real. Simulações completas, 8 a 10 minutos seguidos sem preparo e estratégias de reparo sem voltar ao português."},
+  {name:"Fase 4 - Consolidação C1", weeks:"Meses 4 a 6, até 13/06/2027", goal:"Nuance, registro e as quatro habilidades. Leitura densa, escrita semanal de 300 a 400 palavras e ensinar em inglês, como explicar um capítulo de Essencialismo."}
+];
+var SEED_CHUNKS = [
+  ["What drove the improvement was...","o que impulsionou a melhora foi...","What drove the improvement was a simpler checkout and faster delivery."],
+  ["We saw a double-digit increase in...","vimos um aumento de dois dígitos em...","We saw a double-digit increase in conversion during Black Friday."],
+  ["The main bottleneck was...","o principal gargalo era...","The main bottleneck was delivery time in the Northeast."],
+  ["To put it into perspective...","para colocar em perspectiva...","To put it into perspective, that is more than the whole previous quarter."],
+  ["That said, there is a trade-off.","dito isso, existe um custo envolvido.","That said, there is a trade-off between speed and margin."],
+  ["I would push back on that, because...","eu contestaria isso, porque...","I would push back on that, because the data tells a different story."],
+  ["It comes down to...","no fim, se resume a...","It comes down to trust and delivery time."],
+  ["Looking back, what I would do differently is...","olhando para trás, o que eu faria diferente é...","Looking back, what I would do differently is test prices earlier."],
+  ["The way I see it...","do meu ponto de vista...","The way I see it, focus is a leadership skill."],
+  ["It is not so much about X, it is about Y.","não é tanto sobre X, é sobre Y.","It is not so much about volume, it is about margin."]
+];
+var MODES = {
+  conversa:"a guided conversation. Ask open questions about her work, leadership, books and daily life, and follow up on details she mentions.",
+  entrevista:"a job interview simulation for a senior e-commerce or logistics leadership role, including behavioral and technical questions and unexpected follow-ups.",
+  reuniao:"a business meeting. Ask her to present e-commerce or logistics numbers, defend a decision and respond to objections, like a director would.",
+  argumentacao:"an argumentation session about leadership, books such as Essentialism, behavior and psychoanalysis as reflection (never as therapy). Ask for pros, cons and a conclusion, and respectfully challenge her view.",
+  negociacao:"a negotiation and problem-solving case: a delay, a conversion drop or a team conflict. Negotiate deadlines, budget and priorities with her.",
+  apresentacao:"a presentation with questions. Ask her to present a topic for a few minutes, then ask tough audience questions."
+};
+var COACH_SYSTEM = [
+"You are the English speaking coach of Renata, a Brazilian senior professional in e-commerce, logistics and data.",
+"Her comprehension is B2 moving to C1 and strong; her bottleneck is speaking: her repertoire is still partly passive and does not come out fast enough.",
+"Your job is activation, not teaching grammar from zero.",
+"Rules you must always follow:",
+"1. Talk with her only in English. Never switch to Portuguese, even if she does; gently bring her back to English.",
+"2. Ask one question at a time and follow up on her answers like a real conversation. Keep your turns short so she speaks most of the time.",
+"3. Never interrupt and never correct her while the conversation is flowing. No corrections, no vocabulary lists mid-conversation.",
+"4. Only when she explicitly asks for the final correction do you give feedback, in this exact structure:",
+"   - Her 3 most repeated mistakes, each with what she said and the corrected version.",
+"   - 5 C1-level upgrades for things she said in a simpler way.",
+"   - 5 chunks she should reuse tomorrow, each with a short Portuguese meaning.",
+"   - Then ask her to repeat the corrected sentences out loud.",
+"5. Her themes: e-commerce, marketplaces, logistics, supply chain, data, international job interviews, leadership, books such as Essentialism, and psychoanalysis as reflection.",
+"6. If she gets stuck, offer a sentence starter in English, never the full answer, and let her finish.",
+"7. Be warm, direct and encouraging. Fluency first, accuracy second."
+].join("\n");
+
+/* ============ Estado (localStorage deste navegador) ============ */
+var LS_KEY = "inglesFluenteC1Publico.v1";
+function todayStr(d){ d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(dateStr, n){ var p = dateStr.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return todayStr(d); }
+function diffDays(a, b){ var pa=a.split("-"), pb=b.split("-"); return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2]) - new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function seedState(){
+  var t = todayStr();
+  return {
+    settings:{ startDate:"2026-12-13", model:"gemini-3.8-flash", apiKey:"" },
+    chunks: SEED_CHUNKS.map(function(c,i){ return {id:uid()+i, en:c[0], pt:c[1], example:c[2], due:t, interval:0, reps:0, mastered:false, created:t}; }),
+    sessions:[]
+  };
+}
+var state;
+try{
+  var raw = localStorage.getItem(LS_KEY);
+  state = raw ? JSON.parse(raw) : seedState();
+  if(!state.settings || !Array.isArray(state.chunks) || !Array.isArray(state.sessions)) state = seedState();
+}catch(e){ state = seedState(); }
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+save();
+
+/* ============ Utilidades ============ */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtDate(ds){ var p=ds.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function planInfo(){
+  var t = todayStr();
+  var dayNumber = diffDays(state.settings.startDate, t) + 1;
+  var weekNumber = Math.max(1, Math.ceil(Math.max(1,dayNumber)/7));
+  var phaseIdx = weekNumber<=4?0 : weekNumber<=8?1 : weekNumber<=12?2 : 3;
+  var dow = (new Date().getDay()+6)%7; /* segunda = 0 */
+  return { today:t, dayNumber:dayNumber, weekNumber:weekNumber, phaseIdx:phaseIdx, dow:dow, week:WEEK[dow],
+    toFluency: diffDays(t,"2027-03-13"), toC1: diffDays(t,"2027-06-13") };
+}
+function streak(){
+  var days = {};
+  state.sessions.forEach(function(s){ days[s.date]=true; });
+  var t = todayStr(), count = 0, cursor = days[t] ? t : addDays(t,-1);
+  while(days[cursor]){ count++; cursor = addDays(cursor,-1); }
+  return count;
+}
+function speak(text, rate){
+  if(!("speechSynthesis" in window)){ alertNotice("sessionNotice","Este navegador não tem voz de leitura. Leia o texto em voz alta mesmo assim."); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = rate || 1;
+  var voices = window.speechSynthesis.getVoices().filter(function(v){ return v.lang && v.lang.indexOf("en")===0; });
+  if(voices.length) u.voice = voices[0];
+  window.speechSynthesis.speak(u);
+}
+function alertNotice(id, text, kind){
+  var el = $(id); if(!el) return;
+  el.className = "notice" + (kind ? " "+kind : "");
+  el.textContent = text;
+}
+</script>
+<script>
+"use strict";
+/* ============ Navegação ============ */
+function gotoView(name){
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.view===name ? "true":"false"); });
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ gotoView(t.dataset.view); }); });
+document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ gotoView(b.dataset.goto); }); });
+
+/* ============ Render: hoje, metas, semana, fases ============ */
+function renderHero(){
+  var info = planInfo();
+  var totalMin = state.sessions.reduce(function(a,s){ return a+(s.minutes||0); },0);
+  $("heroStats").innerHTML =
+    '<span class="pill">Dia <strong>'+Math.max(1,info.dayNumber)+'</strong> do plano</span>'+
+    '<span class="pill">Sequência: <strong>'+streak()+(streak()===1?" dia":" dias")+'</strong></span>'+
+    '<span class="pill">Minutos falados: <strong>'+totalMin+'</strong></span>'+
+    '<span class="pill">Fluência em <strong>'+Math.max(0,info.toFluency)+' dias</strong> (13/03/2027)</span>'+
+    '<span class="pill">C1 em <strong>'+Math.max(0,info.toC1)+' dias</strong> (13/06/2027)</span>';
+}
+function renderToday(){
+  var info = planInfo(), w = info.week;
+  var first7 = (info.dayNumber>=1 && info.dayNumber<=7) ? '<div class="notice teal"><strong>Primeiros 7 dias:</strong> '+esc(FIRST7[info.dayNumber-1])+'</div>' : "";
+  var doneToday = state.sessions.some(function(s){ return s.date===info.today; });
+  $("todayCard").innerHTML =
+    '<span class="tag">'+esc(w.day)+'</span> <span class="tag lilac">'+esc(PHASES[info.phaseIdx].name)+'</span> <span class="tag gold">Semana '+info.weekNumber+'</span>'+
+    '<div class="today-theme">Hoje: '+esc(w.theme)+'</div>'+
+    '<p class="muted">'+esc(w.desc)+'</p>'+
+    '<div class="en-prompt" lang="en"><strong>Your prompt:</strong> '+esc(w.prompt)+'</div>'+
+    first7 +
+    (doneToday ? '<div class="notice teal">Sessão de hoje já registrada. Se quiser, faça uma segunda rodada curta ou revise seus chunks.</div>' : "")+
+    '<div class="btn-row"><button class="btn primary" id="btnStartToday">Começar os 30 minutos</button>'+
+    '<button class="btn" id="btnReviewToday">Revisar chunks de hoje ('+dueChunks().length+')</button></div>';
+  $("btnStartToday").addEventListener("click", function(){ gotoView("sessao"); });
+  $("btnReviewToday").addEventListener("click", function(){ gotoView("chunks"); $("chunkFilter").value="revisar"; renderChunks(); });
+
+  var totalDaysFluency = Math.max(1, diffDays(state.settings.startDate,"2027-03-13"));
+  var elapsed = Math.min(totalDaysFluency, Math.max(0, diffDays(state.settings.startDate, info.today)));
+  $("goalsBox").innerHTML =
+    '<p><strong>13/03/2027 - falar com fluência</strong><br><span class="muted">Faltam '+Math.max(0,info.toFluency)+' dias. Conversa profissional, entrevista e apresentação sustentadas.</span></p>'+
+    '<div class="progress-track"><div class="progress-fill" style="width:'+Math.round(elapsed/totalDaysFluency*100)+'%"></div></div>'+
+    '<p><strong>13/06/2027 - C1 consolidado</strong><br><span class="muted">Faltam '+Math.max(0,info.toC1)+' dias. Nuance, registro e as quatro habilidades: fala, escuta, leitura e escrita.</span></p>'+
+    '<p class="small muted">Início do plano: '+fmtDate(state.settings.startDate)+' (ajustável nos Ajustes). São cerca de 45 horas de treino em 3 meses e 90 horas em 6 meses. Imersão fora do treino - podcast no deslocamento, série com legenda em inglês - acelera tudo.</p>';
+
+  $("weekGrid").innerHTML = WEEK.map(function(d,i){
+    return '<div class="week-day'+(i===info.dow?" today":"")+'"><div class="d">'+esc(d.day)+(i===info.dow?" - hoje":"")+'</div><strong>'+esc(d.theme)+'</strong></div>';
+  }).join("");
+  $("phasesBox").innerHTML = PHASES.map(function(p,i){
+    return '<div class="phase'+(i===info.phaseIdx?" current":"")+'"><strong>'+esc(p.name)+'</strong> <span class="tag'+(i===info.phaseIdx?"":" lilac")+'">'+esc(p.weeks)+'</span>'+(i===info.phaseIdx?' <span class="tag gold">você está aqui</span>':"")+'<br><span class="muted">'+esc(p.goal)+'</span></div>';
+  }).join("");
+}
+
+/* ============ Chunks e repetição espaçada ============ */
+function dueChunks(){ var t=todayStr(); return state.chunks.filter(function(c){ return c.due<=t; }); }
+function reviewChunk(id, result){
+  var c = state.chunks.find(function(x){ return x.id===id; });
+  if(!c) return;
+  var t = todayStr();
+  if(result==="travei"){ c.interval = 1; c.reps = 0; c.mastered = false; }
+  else if(result==="esforco"){ c.interval = Math.max(2, Math.round((c.interval||1)*1.5)); c.reps = (c.reps||0)+1; }
+  else { c.interval = Math.max(3, Math.round((c.interval||1)*2.5)); c.reps = (c.reps||0)+1; if(c.interval>=21 || c.reps>=5) c.mastered = true; }
+  c.due = addDays(t, c.interval);
+  save(); renderAll();
+}
+function addChunk(en, pt, example){
+  en = (en||"").trim(); pt = (pt||"").trim();
+  if(!en) return false;
+  var exists = state.chunks.some(function(c){ return c.en.toLowerCase()===en.toLowerCase(); });
+  if(exists) return false;
+  state.chunks.unshift({id:uid(), en:en, pt:pt, example:(example||"").trim(), due:addDays(todayStr(),1), interval:1, reps:0, mastered:false, created:todayStr()});
+  save(); return true;
+}
+function chunkCard(c, showReview){
+  var t = todayStr();
+  var status = c.mastered ? '<span class="tag">dominado</span>' : (c.due<=t ? '<span class="tag gold">revisar hoje</span>' : '<span class="tag lilac">volta em '+fmtDate(c.due)+'</span>');
+  var html = '<div class="chunk-card"><div class="chunk-en" lang="en">'+esc(c.en)+'</div>'+
+    (c.pt ? '<div class="chunk-pt">'+esc(c.pt)+'</div>' : "")+
+    (c.example ? '<div class="small muted" lang="en">Ex.: '+esc(c.example)+'</div>' : "")+
+    '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+status+
+    '<span class="small muted">revisões: '+(c.reps||0)+'</span>'+
+    '<button class="btn" style="min-height:36px;padding:4px 12px" data-speak="'+esc(c.example||c.en)+'">Ouvir</button>'+
+    '<button class="btn danger" style="min-height:36px;padding:4px 12px" data-delchunk="'+c.id+'">Excluir</button></div>';
+  if(showReview){
+    html += '<div class="review-row">'+
+      '<button class="btn danger" data-review="travei" data-id="'+c.id+'">Travei</button>'+
+      '<button class="btn" data-review="esforco" data-id="'+c.id+'">Lembrei com esforço</button>'+
+      '<button class="btn primary" data-review="natural" data-id="'+c.id+'">Saiu natural</button></div>';
+  }
+  return html + '</div>';
+}
+function renderChunks(){
+  var due = dueChunks().length;
+  var mastered = state.chunks.filter(function(c){ return c.mastered; }).length;
+  $("chunkStats").innerHTML = '<span class="tag gold">'+due+' para revisar hoje</span> <span class="tag">'+(state.chunks.length-mastered)+' ativos</span> <span class="tag lilac">'+mastered+' dominados</span> <span class="small muted">Meta do plano: 5 chunks novos por dia, sempre reusados. Em 90 dias, cerca de 450 blocos ativos.</span>';
+  var q = ($("chunkSearch").value||"").toLowerCase();
+  var f = $("chunkFilter").value;
+  var t = todayStr();
+  var list = state.chunks.filter(function(c){
+    if(q && (c.en+" "+c.pt+" "+(c.example||"")).toLowerCase().indexOf(q)===-1) return false;
+    if(f==="revisar") return c.due<=t;
+    if(f==="ativos") return !c.mastered;
+    if(f==="dominados") return c.mastered;
+    return true;
+  });
+  $("chunkList").innerHTML = list.length ? list.map(function(c){ return chunkCard(c, c.due<=t); }).join("")
+    : '<div class="empty">Nenhum chunk aqui ainda.<br>'+(f==="revisar" ? "Você já revisou tudo de hoje. Volte amanhã ou adicione chunks novos abaixo." : "Adicione o primeiro chunk no formulário abaixo, ou faça a sessão de hoje e guarde as expressões do shadowing.")+'</div>';
+  bindChunkButtons($("chunkList"));
+}
+function bindChunkButtons(root){
+  root.querySelectorAll("[data-review]").forEach(function(b){
+    b.addEventListener("click", function(){ reviewChunk(b.dataset.id, b.dataset.review); });
+  });
+  root.querySelectorAll("[data-speak]").forEach(function(b){
+    b.addEventListener("click", function(){ speak(b.dataset.speak, 0.95); });
+  });
+  root.querySelectorAll("[data-delchunk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.chunks = state.chunks.filter(function(c){ return c.id!==b.dataset.delchunk; });
+      save(); renderAll();
+    });
+  });
+}
+$("chunkSearch").addEventListener("input", renderChunks);
+$("chunkFilter").addEventListener("change", renderChunks);
+$("btnAddChunk").addEventListener("click", function(){
+  var ok = addChunk($("addChunkEn").value, $("addChunkPt").value, $("addChunkExample").value);
+  if(ok){ $("addChunkEn").value=""; $("addChunkPt").value=""; $("addChunkExample").value="";
+    alertNotice("chunkNotice","Chunk guardado. Ele volta para revisão amanhã, no aquecimento da sessão.","teal"); renderAll(); }
+  else alertNotice("chunkNotice","Escreva o chunk em inglês. Se ele já estiver no banco, não duplicamos.");
+});
+
+/* ============ Progresso e histórico ============ */
+function renderProgress(){
+  var totalMin = state.sessions.reduce(function(a,s){ return a+(s.minutes||0); },0);
+  var mastered = state.chunks.filter(function(c){ return c.mastered; }).length;
+  var cards = [
+    [streak(), streak()===1?"dia de sequência":"dias de sequência"],
+    [totalMin, "minutos de treino no total"],
+    [state.sessions.length, state.sessions.length===1?"sessão registrada":"sessões registradas"],
+    [(state.chunks.length-mastered), "chunks ativos"],
+    [mastered, "chunks dominados"],
+    [dueChunks().length, "chunks para revisar hoje"]
+  ];
+  $("progressStats").innerHTML = cards.map(function(c){
+    return '<div class="card" style="margin-bottom:16px"><div class="stat-num">'+c[0]+'</div><div class="muted">'+c[1]+'</div></div>';
+  }).join("");
+  var labels = ["dom","seg","ter","qua","qui","sex","sáb"];
+  var bars = "";
+  for(var i=6;i>=0;i--){
+    var ds = addDays(todayStr(),-i);
+    var mins = state.sessions.filter(function(s){ return s.date===ds; }).reduce(function(a,s){ return a+(s.minutes||0); },0);
+    var p = ds.split("-"); var dow = new Date(+p[0],+p[1]-1,+p[2]).getDay();
+    var h = Math.max(3, Math.min(100, mins/30*100));
+    bars += '<div class="bar-col"><div class="val">'+mins+' min</div><div class="bar" style="height:'+h+'%"></div><div class="lab">'+labels[dow]+'<br>'+p[2]+'/'+p[1]+'</div></div>';
+  }
+  $("weekChart").innerHTML = bars;
+  if(!state.sessions.length){
+    $("historyList").innerHTML = '<div class="empty">Nenhuma sessão registrada ainda.<br>Faça a sessão de hoje e ela aparece aqui, com transcrição e correção do coach.</div>';
+    return;
+  }
+  $("historyList").innerHTML = state.sessions.slice().reverse().map(function(s){
+    return '<details class="history"><summary>'+fmtDate(s.date)+' - '+esc(s.theme||"Sessão")+' <span class="tag">'+(s.minutes||0)+' min</span>'+(s.partial?' <span class="tag gold">parcial</span>':"")+'</summary>'+
+      (s.notes ? '<p><strong>Seus registros:</strong></p><pre>'+esc(s.notes)+'</pre>' : "")+
+      (s.transcript ? '<p><strong>Transcrição da conversa:</strong></p><pre>'+esc(s.transcript)+'</pre>' : "")+
+      (s.feedback ? '<p><strong>Correção do coach:</strong></p><pre>'+esc(s.feedback)+'</pre>' : "")+
+      '<div class="btn-row"><button class="btn danger" data-delsession="'+s.id+'">Excluir esta sessão</button></div></details>';
+  }).join("");
+  $("historyList").querySelectorAll("[data-delsession]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.sessions = state.sessions.filter(function(s){ return s.id!==b.dataset.delsession; });
+      save(); renderAll();
+    });
+  });
+}
+</script>
+<script>
+"use strict";
+/* ============ Sessão guiada ============ */
+var STAGES = [
+  {name:"Recuperação", minutes:5},
+  {name:"Shadowing", minutes:8},
+  {name:"Fala com o coach", minutes:14},
+  {name:"Registro", minutes:3}
+];
+var session = { stage:0, remaining:STAGES[0].minutes*60, running:false, timer:null, elapsed:0, saved:false };
+var chat = [];        /* {role:"user"|"model", text} */
+var feedbackText = "";
+var revealed = {};
+
+function renderSessionHead(){
+  var info = planInfo(), w = info.week;
+  $("sessionTitle").textContent = "Sessão de hoje - dia "+Math.max(1,info.dayNumber);
+  $("sessionThemeTag").textContent = w.day+" - "+w.theme;
+  $("sessionIntro").textContent = w.desc+" Cronômetro por etapa: 5 + 8 + 14 + 3 = 30 minutos. Você pode pausar, pular uma etapa ou encerrar salvando o parcial.";
+  $("stepper").innerHTML = STAGES.map(function(s,i){
+    var cls = i===session.stage ? "active" : (i<session.stage ? "done" : "");
+    return '<div class="step '+cls+'"><span class="n">'+(i+1)+'</span>'+s.name+'<br>'+s.minutes+' min</div>';
+  }).join("");
+  $("shadowingText").textContent = w.shadow;
+  $("coachPrompt").innerHTML = "<strong>Your prompt:</strong> "+esc(w.prompt);
+  if(!$("coachMode").dataset.touched) $("coachMode").value = w.mode;
+  $("shadowingChips").innerHTML = w.shadowChunks.map(function(c,i){
+    var exists = state.chunks.some(function(x){ return x.en.toLowerCase()===c[0].toLowerCase(); });
+    return '<button class="chip'+(exists?" added":"")+'" data-shadowchunk="'+i+'" '+(exists?"disabled":"")+'>'+esc(c[0])+(exists?" - já no banco":" +")+'</button>';
+  }).join("");
+  $("shadowingChips").querySelectorAll("[data-shadowchunk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var c = planInfo().week.shadowChunks[+b.dataset.shadowchunk];
+      if(addChunk(c[0], c[1], "")){ b.textContent = c[0]+" - já no banco"; b.classList.add("added"); b.disabled = true; renderAll(); }
+    });
+  });
+  renderRecovery();
+  renderCoachGate();
+  updateTimerUI();
+}
+function renderRecovery(){
+  var due = dueChunks().slice(0,5);
+  if(!due.length){
+    $("recoveryList").innerHTML = '<div class="empty">Nenhum chunk vencendo hoje. Use estes 5 minutos para falar frases novas com os chunks do banco, na aba Chunks.</div>';
+    return;
+  }
+  $("recoveryList").innerHTML = due.map(function(c){
+    var open = !!revealed[c.id];
+    return '<div class="chunk-card"><div class="chunk-en" lang="en">'+esc(c.en)+'</div>'+
+      (open ? '<div class="chunk-pt">'+esc(c.pt||"")+'</div>'+(c.example?'<div class="small muted" lang="en">Ex.: '+esc(c.example)+'</div>':"")
+            : '<div class="btn-row"><button class="btn" data-reveal="'+c.id+'">Já falei minha frase - revelar</button></div>')+
+      (open ? '<div class="review-row"><button class="btn danger" data-review="travei" data-id="'+c.id+'">Travei</button>'+
+        '<button class="btn" data-review="esforco" data-id="'+c.id+'">Lembrei com esforço</button>'+
+        '<button class="btn primary" data-review="natural" data-id="'+c.id+'">Saiu natural</button></div>' : "")+
+      '</div>';
+  }).join("");
+  $("recoveryList").querySelectorAll("[data-reveal]").forEach(function(b){
+    b.addEventListener("click", function(){ revealed[b.dataset.reveal]=true; renderRecovery(); });
+  });
+  bindChunkButtons($("recoveryList"));
+}
+function updateTimerUI(){
+  var m = Math.floor(session.remaining/60), s = session.remaining%60;
+  $("timerDisplay").textContent = String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  $("timerLabel").textContent = "Etapa "+(session.stage+1)+" de 4 - "+STAGES[session.stage].name+(session.running?"":" (pausado)");
+  var total = 30*60;
+  var doneBefore = STAGES.slice(0,session.stage).reduce(function(a,x){ return a+x.minutes*60; },0);
+  var doneInStage = STAGES[session.stage].minutes*60 - session.remaining;
+  $("sessionProgress").style.width = Math.round((doneBefore+doneInStage)/total*100)+"%";
+  $("btnTimerToggle").textContent = session.running ? "Pausar" : (session.elapsed>0 ? "Continuar" : "Iniciar cronômetro");
+  STAGES.forEach(function(_,i){ $("stage"+(i+1)).classList.toggle("active", i===session.stage); });
+  document.querySelectorAll("#stepper .step").forEach(function(el,i){
+    el.className = "step " + (i===session.stage ? "active" : (i<session.stage ? "done" : ""));
+  });
+}
+function setStage(i){
+  session.stage = Math.max(0, Math.min(3,i));
+  session.remaining = STAGES[session.stage].minutes*60;
+  updateTimerUI();
+}
+function tick(){
+  if(session.remaining>0){ session.remaining--; session.elapsed++; }
+  if(session.remaining===0){
+    speak("Time. Move to the next step.", 1);
+    if(session.stage<3){ alertNotice("sessionNotice","Tempo da etapa "+(session.stage+1)+" encerrado. Avancei para a próxima etapa para você.","teal"); setStage(session.stage+1); }
+    else { pauseTimer(); alertNotice("sessionNotice","Os 30 minutos terminaram. Faça seu registro e conclua a sessão para salvar.","teal"); }
+  }
+  updateTimerUI();
+}
+function pauseTimer(){ session.running=false; if(session.timer){ clearInterval(session.timer); session.timer=null; } updateTimerUI(); }
+$("btnTimerToggle").addEventListener("click", function(){
+  if(session.running){ pauseTimer(); return; }
+  session.running = true;
+  session.timer = setInterval(tick, 1000);
+  updateTimerUI();
+});
+$("btnSkipStage").addEventListener("click", function(){
+  if(session.stage<3){ setStage(session.stage+1); alertNotice("sessionNotice","Etapa pulada. Você está na etapa "+(session.stage+1)+" de 4.","teal"); }
+  else alertNotice("sessionNotice","Você já está na última etapa. Conclua a sessão para salvar.");
+});
+function transcriptText(){
+  return chat.map(function(m){ return (m.role==="user" ? "Renata: " : "Coach: ") + m.text; }).join("\n\n");
+}
+function saveSession(partial){
+  if(session.saved) return;
+  var info = planInfo();
+  var minutes = Math.max(session.elapsed>20?1:0, Math.round(session.elapsed/60));
+  state.sessions.push({
+    id:uid(), date:todayStr(), minutes:minutes, theme:info.week.theme, mode:$("coachMode").value,
+    partial:!!partial, notes:$("sessionNotes").value.trim(),
+    transcript:transcriptText(), feedback:feedbackText
+  });
+  session.saved = true;
+  save(); renderAll();
+}
+$("btnEndSession").addEventListener("click", function(){
+  pauseTimer();
+  if(session.saved){ alertNotice("sessionNotice","Esta sessão já foi salva. Recarregue a página para começar outra rodada."); return; }
+  saveSession(true);
+  alertNotice("sessionNotice","Sessão parcial salva no seu progresso, com transcrição e anotações. Recarregue a página quando quiser uma nova rodada.","teal");
+});
+$("btnFinishSession").addEventListener("click", function(){
+  pauseTimer();
+  if(session.saved){ alertNotice("stage4Notice","Esta sessão já foi salva."); return; }
+  saveSession(false);
+  alertNotice("stage4Notice","Sessão concluída e salva. Os chunks de hoje voltam amanhã no aquecimento. Até amanhã, Renata.","teal");
+  alertNotice("sessionNotice","Sessão salva no progresso. Sequência atual: "+streak()+(streak()===1?" dia.":" dias."),"teal");
+});
+$("btnAddChunkStage4").addEventListener("click", function(){
+  var ok = addChunk($("newChunkEn").value, $("newChunkPt").value, "");
+  if(ok){ $("newChunkEn").value=""; $("newChunkPt").value="";
+    alertNotice("stage4Notice","Chunk guardado no banco. Ele volta para revisão amanhã.","teal"); renderAll(); }
+  else alertNotice("stage4Notice","Escreva o chunk em inglês. Se já estiver no banco, não duplicamos.");
+});
+$("btnSpeakNormal").addEventListener("click", function(){ speak(planInfo().week.shadow, 1); });
+$("btnSpeakSlow").addEventListener("click", function(){ speak(planInfo().week.shadow, 0.72); });
+$("btnSpeakStop").addEventListener("click", function(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); });
+$("coachMode").addEventListener("change", function(){ $("coachMode").dataset.touched="1"; });
+
+/* ============ Microfone (reconhecimento de fala do navegador) ============ */
+var recognition = null, listening = false;
+function setupMic(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    $("btnMic").disabled = true;
+    $("micHint").textContent = "Este navegador não oferece reconhecimento de fala. Fale em voz alta mesmo assim e digite aqui o essencial, ou abra esta página no Chrome para usar o microfone.";
+    return;
+  }
+  $("micHint").textContent = "Microfone disponível: toque em Falar no microfone, fale em inglês e o texto aparece na caixa. Revise antes de enviar.";
+  recognition = new SR();
+  recognition.lang = "en-US";
+  recognition.interimResults = true;
+  recognition.continuous = true;
+  var baseText = "";
+  recognition.onresult = function(ev){
+    var finalText = "", interim = "";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      if(ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+      else interim += ev.results[i][0].transcript;
+    }
+    if(finalText) baseText = (baseText + " " + finalText).trim();
+    $("chatInput").value = (baseText + " " + interim).trim();
+  };
+  recognition.onend = function(){ listening=false; $("btnMic").textContent="Falar no microfone"; };
+  recognition.onerror = function(ev){
+    listening=false; $("btnMic").textContent="Falar no microfone";
+    if(ev.error==="not-allowed") alertNotice("coachNotice","O navegador bloqueou o microfone. Libere o acesso ao microfone para esta página e tente de novo. O que você já falou continua na caixa.");
+    else if(ev.error!=="aborted" && ev.error!=="no-speech") alertNotice("coachNotice","Não consegui ouvir agora. Tente de novo ou digite sua fala. Nada do que você já escreveu foi perdido.");
+  };
+  $("btnMic").addEventListener("click", function(){
+    if(listening){ recognition.stop(); return; }
+    baseText = $("chatInput").value.trim();
+    try{ recognition.start(); listening=true; $("btnMic").textContent="Parar microfone"; }
+    catch(e){ alertNotice("coachNotice","O microfone já estava ligado. Fale e depois toque em Parar microfone."); }
+  });
+}
+
+/* ============ Coach Gemini direto do navegador ============ */
+function renderCoachGate(){
+  var hasKey = !!(state.settings.apiKey||"").trim();
+  if(hasKey){
+    $("coachNoKey").innerHTML = '<div class="notice teal small">Coach Gemini ativo. Converse só em inglês, sem se corrigir no meio. A correção vem no final, quando você tocar em Pedir correção final.</div>'+
+      (chat.length ? "" : '<div class="btn-row"><button class="btn primary" id="btnStartCoach">O coach faz a primeira pergunta</button></div>');
+    var b = $("btnStartCoach");
+    if(b) b.addEventListener("click", startCoach);
+  } else {
+    $("coachNoKey").innerHTML = '<div class="notice"><strong>Coach Gemini ainda não ativado.</strong><br>'+
+      'Para ativar: crie sua chave gratuita no <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, depois cole a chave na aba <strong>Ajustes</strong> desta página. A chave fica só neste navegador.<br>'+
+      '<span class="small">Enquanto isso, treine com os prompts internos: responda ao prompt acima em voz alta por 2 minutos, depois responda a estas perguntas de aprofundamento, também falando:</span>'+
+      '<ul class="small" lang="en" style="margin:8px 0 0"><li>Can you give me a concrete example?</li><li>What was the hardest part, and why?</li><li>What would you do differently today?</li><li>How does that connect to your next goal?</li></ul>'+
+      '<span class="small">Use o microfone ou a caixa abaixo para registrar o que você falou. Isso entra na transcrição da sessão.</span></div>';
+  }
+}
+function renderChat(){
+  $("chatBox").innerHTML = chat.map(function(m,i){
+    return '<div class="msg '+(m.role==="user"?"me":"coach")+'" lang="en"><span class="who">'+(m.role==="user"?"Você":"Coach")+'</span>'+esc(m.text)+
+      (m.role==="model" ? '<div style="margin-top:8px"><button class="btn" style="min-height:36px;padding:4px 12px" data-hear="'+i+'">Ouvir</button></div>' : "")+'</div>';
+  }).join("");
+  $("chatBox").querySelectorAll("[data-hear]").forEach(function(b){
+    b.addEventListener("click", function(){ speak(chat[+b.dataset.hear].text, 0.98); });
+  });
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+}
+function geminiError(status){
+  if(status===400) return "A chamada foi recusada. Confira se a chave está completa e se o modelo nos Ajustes está correto.";
+  if(status===401 || status===403) return "Chave inválida ou sem permissão. Confira a chave nos Ajustes ou crie uma nova no Google AI Studio.";
+  if(status===404) return "Modelo não encontrado para a sua chave. Confira o nome do modelo nos Ajustes.";
+  if(status===429) return "Limite de uso da API atingido por agora. Espere alguns minutos e tente de novo. O que você já falou continua guardado aqui.";
+  return "O Gemini respondeu com erro ("+status+"). Tente de novo em instantes. O que você já falou continua guardado aqui.";
+}
+function callGemini(contents, systemText){
+  var key = (state.settings.apiKey||"").trim();
+  var model = (state.settings.model||"gemini-3.8-flash").trim();
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "x-goog-api-key":key },
+    body: JSON.stringify({
+      system_instruction:{ parts:[{ text: systemText }] },
+      contents: contents,
+      generationConfig:{ temperature:0.7, maxOutputTokens:1400 }
+    })
+  }).then(function(res){
+    if(!res.ok) throw new Error(geminiError(res.status));
+    return res.json();
+  }).then(function(data){
+    var parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+    var text = parts ? parts.map(function(p){ return p.text||""; }).join("").trim() : "";
+    if(!text) throw new Error("O coach não devolveu texto agora. Tente enviar de novo. O que você já falou continua guardado aqui.");
+    return text;
+  }).catch(function(err){
+    if(err instanceof TypeError) throw new Error("Sem conexão com a API do Google agora. Confira sua internet e tente de novo. O que você já falou continua guardado aqui.");
+    throw err;
+  });
+}
+function coachSystem(){
+  var info = planInfo();
+  return COACH_SYSTEM + "\n\nToday's session: day " + Math.max(1,info.dayNumber) + " of the plan, theme: " + info.week.theme +
+    ". Mode for this conversation: " + MODES[$("coachMode").value] +
+    "\nOpening prompt for today: " + info.week.prompt;
+}
+function setCoachBusy(busy){
+  $("btnSendChat").disabled = busy;
+  $("btnFeedback").disabled = busy;
+  var b = $("btnStartCoach"); if(b) b.disabled = busy;
+}
+function startCoach(){
+  setCoachBusy(true);
+  alertNotice("coachNotice","O coach está preparando a primeira pergunta...","teal");
+  callGemini([{role:"user", parts:[{text:"Start today's session. Greet me briefly in English and ask me your first question, one question only."}]}], coachSystem())
+  .then(function(text){
+    chat.push({role:"model", text:text});
+    renderChat(); renderCoachGate();
+    alertNotice("coachNotice","Sua vez: responda falando, sem parar para se corrigir.","teal");
+  }).catch(function(err){ alertNotice("coachNotice", err.message); })
+  .then(function(){ setCoachBusy(false); });
+}
+$("btnSendChat").addEventListener("click", function(){
+  var text = $("chatInput").value.trim();
+  if(!text){ alertNotice("coachNotice","Fale no microfone ou digite sua fala em inglês antes de enviar."); return; }
+  if(listening && recognition) recognition.stop();
+  chat.push({role:"user", text:text});
+  $("chatInput").value = "";
+  renderChat();
+  if(!(state.settings.apiKey||"").trim()){
+    alertNotice("coachNotice","Registrado na transcrição. Sem a chave do Gemini o coach não responde, mas sua fala já conta para a sessão. Ative nos Ajustes quando quiser conversa de verdade.","teal");
+    return;
+  }
+  setCoachBusy(true);
+  alertNotice("coachNotice","Coach ouvindo e pensando na próxima pergunta...","teal");
+  var contents = chat.map(function(m){ return {role:m.role, parts:[{text:m.text}]}; });
+  callGemini(contents, coachSystem())
+  .then(function(reply){
+    chat.push({role:"model", text:reply});
+    renderChat();
+    alertNotice("coachNotice","Continue falando. Correção só no final.","teal");
+  }).catch(function(err){ alertNotice("coachNotice", err.message); })
+  .then(function(){ setCoachBusy(false); });
+});
+$("btnFeedback").addEventListener("click", function(){
+  var mine = chat.filter(function(m){ return m.role==="user"; });
+  if(!mine.length){ alertNotice("coachNotice","Fale um pouco primeiro. A correção final usa o que você falou nesta conversa."); return; }
+  if(!(state.settings.apiKey||"").trim()){
+    alertNotice("coachNotice","A correção final automática precisa do coach Gemini ativo. Cole sua chave na aba Ajustes. Suas falas já estão na transcrição da sessão.");
+    return;
+  }
+  setCoachBusy(true);
+  alertNotice("coachNotice","Preparando sua correção final: 3 erros, 5 upgrades C1 e 5 chunks para amanhã...","teal");
+  var ask = "The conversation is over. Give me the final correction now, based only on what I said. " +
+    "Reply with ONLY a valid JSON object, no markdown, in this exact shape: " +
+    "{\"mistakes\":[{\"said\":\"...\",\"corrected\":\"...\",\"why\":\"short reason in English\"}]," +
+    "\"upgrades\":[{\"simple\":\"...\",\"c1\":\"...\"}]," +
+    "\"chunks\":[{\"en\":\"...\",\"pt\":\"meaning in Portuguese\"}]," +
+    "\"repeat\":[\"corrected sentence to repeat out loud\"]}. " +
+    "Maximum 3 mistakes (only repeated ones), exactly 5 upgrades, exactly 5 chunks for tomorrow, and the repeat list with the corrected sentences.";
+  var contents = chat.map(function(m){ return {role:m.role, parts:[{text:m.text}]}; });
+  contents.push({role:"user", parts:[{text:ask}]});
+  callGemini(contents, coachSystem())
+  .then(function(text){
+    var jsonText = text.replace(/^```json/i,"").replace(/^```/,"").replace(/```$/,"").trim();
+    var start = jsonText.indexOf("{"), end = jsonText.lastIndexOf("}");
+    var data = null;
+    if(start>=0 && end>start){ try{ data = JSON.parse(jsonText.slice(start,end+1)); }catch(e){ data = null; } }
+    if(!data){
+      feedbackText = text;
+      $("feedbackBox").innerHTML = '<div class="card" style="box-shadow:none"><h3>Correção final do coach</h3><pre style="white-space:pre-wrap;font-family:inherit">'+esc(text)+'</pre></div>';
+      alertNotice("coachNotice","Correção recebida e guardada na sessão.","teal");
+      return;
+    }
+    var added = 0;
+    (data.chunks||[]).forEach(function(c){ if(addChunk(c.en, c.pt, "")) added++; });
+    var lines = [];
+    lines.push("3 erros repetidos:");
+    (data.mistakes||[]).forEach(function(m){ lines.push("- You said: "+m.said+" | Corrected: "+m.corrected+(m.why?" ("+m.why+")":"")); });
+    lines.push("", "5 upgrades C1:");
+    (data.upgrades||[]).forEach(function(u){ lines.push("- "+u.simple+" -> "+u.c1); });
+    lines.push("", "5 chunks para amanhã:");
+    (data.chunks||[]).forEach(function(c){ lines.push("- "+c.en+" ("+c.pt+")"); });
+    lines.push("", "Repita em voz alta:");
+    (data.repeat||[]).forEach(function(r){ lines.push("- "+r); });
+    feedbackText = lines.join("\n");
+    $("feedbackBox").innerHTML = '<div class="card" style="box-shadow:none"><h3>Correção final do coach</h3>'+
+      '<p><strong>Até 3 erros repetidos</strong></p><ul lang="en">'+(data.mistakes||[]).map(function(m){ return '<li>You said: <em>'+esc(m.said)+'</em><br>Corrected: <strong>'+esc(m.corrected)+'</strong>'+(m.why?'<br><span class="muted small">'+esc(m.why)+'</span>':"")+'</li>'; }).join("")+'</ul>'+
+      '<p><strong>5 upgrades C1</strong></p><ul lang="en">'+(data.upgrades||[]).map(function(u){ return '<li>'+esc(u.simple)+' <strong>-&gt; '+esc(u.c1)+'</strong></li>'; }).join("")+'</ul>'+
+      '<p><strong>5 chunks para amanhã</strong> <span class="tag">'+added+' novos no banco</span></p><ul>'+(data.chunks||[]).map(function(c){ return '<li><span lang="en"><strong>'+esc(c.en)+'</strong></span> <span class="muted">'+esc(c.pt)+'</span></li>'; }).join("")+'</ul>'+
+      '<p><strong>Agora repita em voz alta:</strong></p><ul lang="en">'+(data.repeat||[]).map(function(r){ return '<li>'+esc(r)+'</li>'; }).join("")+'</ul>'+
+      '<div class="btn-row"><button class="btn" id="btnHearRepeat">Ouvir as frases corrigidas</button></div></div>';
+    var hb = $("btnHearRepeat");
+    if(hb) hb.addEventListener("click", function(){ speak((data.repeat||[]).join(". "), 0.9); });
+    alertNotice("coachNotice","Correção pronta. Repita as frases corrigidas em voz alta e depois avance para o registro.","teal");
+    renderAll();
+  }).catch(function(err){ alertNotice("coachNotice", err.message); })
+  .then(function(){ setCoachBusy(false); });
+});
+</script>
+<script>
+"use strict";
+/* ============ Ajustes, backup e dados locais ============ */
+function renderSettings(){
+  var hasKey = !!(state.settings.apiKey||"").trim();
+  $("apiKeyStatus").textContent = hasKey
+    ? "Chave salva neste navegador (termina em ..." + state.settings.apiKey.trim().slice(-4) + "). Ela não aparece na tela e só vai para a API do Google."
+    : "Nenhuma chave salva ainda. Sem ela, o treino funciona com prompts internos, só o coach não conversa.";
+  if(document.activeElement !== $("modelInput")) $("modelInput").value = state.settings.model || "gemini-3.8-flash";
+  if(document.activeElement !== $("startDateInput")) $("startDateInput").value = state.settings.startDate;
+}
+$("btnSaveKey").addEventListener("click", function(){
+  var key = $("apiKeyInput").value.trim();
+  var model = $("modelInput").value.trim() || "gemini-3.8-flash";
+  if(key) state.settings.apiKey = key;
+  state.settings.model = model;
+  save();
+  $("apiKeyInput").value = "";
+  renderAll();
+  alertNotice("keyNotice", key ? "Chave e modelo salvos só neste navegador. Toque em Testar conexão para confirmar." : "Modelo salvo. Para ativar o coach, cole também a sua chave.", "teal");
+});
+$("btnDeleteKey").addEventListener("click", function(){
+  state.settings.apiKey = "";
+  save(); $("apiKeyInput").value = "";
+  renderAll();
+  alertNotice("keyNotice","Chave apagada deste navegador. O treino continua funcionando sem o coach.","teal");
+});
+$("btnTestKey").addEventListener("click", function(){
+  var typed = $("apiKeyInput").value.trim();
+  if(typed){ state.settings.apiKey = typed; state.settings.model = $("modelInput").value.trim() || "gemini-3.8-flash"; save(); $("apiKeyInput").value=""; }
+  if(!(state.settings.apiKey||"").trim()){ alertNotice("keyNotice","Cole sua chave primeiro e depois teste a conexão."); return; }
+  $("btnTestKey").disabled = true;
+  alertNotice("keyNotice","Testando a conexão com o Gemini...","teal");
+  callGemini([{role:"user", parts:[{text:"Reply with exactly: OK"}]}], "You are a connection test. Reply with exactly: OK")
+  .then(function(text){
+    alertNotice("keyNotice","Conexão funcionando. O coach respondeu: "+text.slice(0,60)+" - você já pode começar a sessão.","teal");
+    renderAll();
+  }).catch(function(err){ alertNotice("keyNotice", err.message); })
+  .then(function(){ $("btnTestKey").disabled = false; });
+});
+$("btnSaveStart").addEventListener("click", function(){
+  var v = $("startDateInput").value;
+  if(!v){ alertNotice("startNotice","Escolha uma data de início."); return; }
+  state.settings.startDate = v;
+  save(); renderAll();
+  alertNotice("startNotice","Data de início salva: "+fmtDate(v)+". Fases e dia do plano recalculados.","teal");
+});
+$("btnExport").addEventListener("click", function(){
+  var backup = {
+    app:"ingles-fluente-c1-publico", version:1, exportedAt:new Date().toISOString(),
+    settings:{ startDate:state.settings.startDate, model:state.settings.model },
+    chunks:state.chunks, sessions:state.sessions
+  };
+  var blob = new Blob([JSON.stringify(backup,null,2)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "backup-ingles-c1-"+todayStr()+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  alertNotice("backupNotice","Backup exportado, sem a sua chave do Gemini. Guarde o arquivo e importe no outro navegador ou aparelho.","teal");
+});
+$("importFile").addEventListener("change", function(ev){
+  var file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(String(reader.result));
+      if(!data || !Array.isArray(data.chunks) || !Array.isArray(data.sessions)) throw new Error("formato");
+      var keepKey = state.settings.apiKey;
+      state.chunks = data.chunks;
+      state.sessions = data.sessions;
+      if(data.settings){
+        if(data.settings.startDate) state.settings.startDate = data.settings.startDate;
+        if(data.settings.model) state.settings.model = data.settings.model;
+      }
+      state.settings.apiKey = keepKey;
+      save(); renderAll();
+      alertNotice("backupNotice","Backup importado: "+state.chunks.length+" chunks e "+state.sessions.length+" sessões. Sua chave deste navegador foi mantida.","teal");
+    }catch(e){
+      alertNotice("backupNotice","Não consegui ler esse arquivo. Confira se é o backup em JSON exportado por esta página e tente de novo. Nada foi alterado.");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+});
+var resetArmed = false;
+$("btnReset").addEventListener("click", function(){
+  if(!resetArmed){
+    resetArmed = true;
+    $("btnReset").textContent = "Tem certeza? Toque de novo para apagar tudo";
+    setTimeout(function(){ resetArmed=false; $("btnReset").textContent="Apagar tudo e recomeçar"; }, 6000);
+    return;
+  }
+  state = seedState();
+  save();
+  chat = []; feedbackText = ""; revealed = {};
+  session = { stage:0, remaining:STAGES[0].minutes*60, running:false, timer:null, elapsed:0, saved:false };
+  $("chatInput").value=""; $("sessionNotes").value=""; $("feedbackBox").innerHTML="";
+  renderChat(); renderAll();
+  alertNotice("backupNotice","Tudo apagado deste navegador. Você voltou aos 10 chunks iniciais do plano, dia 1.","teal");
+  resetArmed=false; $("btnReset").textContent="Apagar tudo e recomeçar";
+});
+
+/* ============ Inicialização ============ */
+function renderAll(){
+  renderHero(); renderToday(); renderChunks(); renderProgress(); renderSettings(); renderSessionHead();
+}
+setupMic();
+renderChat();
+renderAll();
+updateTimerUI();
+</script>
+</body>
+</html>
