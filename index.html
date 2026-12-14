@@ -224,7 +224,7 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;padding:10px 16px 26
         <button class="btn" id="btnSpeakSlow">Ouvir devagar</button>
         <button class="btn" id="btnSpeakStop">Parar voz</button>
       </div>
-      <p class="small muted">Não ouviu nada? Confira se o aparelho não está no silencioso (no iPhone, o botão lateral) e suba o volume. Se mesmo assim não sair som, abra o link direto no Safari ou no Chrome do aparelho, fora de navegador embutido de outro app.</p>
+      <p class="small muted">Não ouviu nada? O áudio é buscado na internet na hora, então confira a conexão e suba o volume do aparelho. Se mesmo assim não sair som, abra o link direto no Safari ou no Chrome do aparelho, fora de navegador embutido de outro app.</p>
       <p class="small muted" style="margin-top:16px">Expressões úteis deste texto. Toque para guardar no seu banco de chunks:</p>
       <div class="chip-row" id="shadowingChips"></div>
     </div>
@@ -356,6 +356,12 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;padding:10px 16px 26
       <button class="btn danger" id="btnDeleteKey">Apagar chave</button>
     </div>
     <div class="notice" id="keyNotice" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Áudio</h2>
+    <p class="muted">Toque para conferir se a voz em inglês está saindo neste aparelho. O áudio é buscado na internet na hora, então precisa de conexão.</p>
+    <div class="btn-row"><button class="btn primary" id="btnTestAudio">Testar o áudio</button></div>
   </div>
 
   <div class="card">
@@ -523,12 +529,13 @@ function streak(){
   while(days[cursor]){ count++; cursor = addDays(cursor,-1); }
   return count;
 }
-/* ============ Voz de leitura (robusta para iPhone, Safari e webviews) ============
-   Problemas da versão anterior que isto corrige:
-   - cancel() colado no speak() faz o iOS descartar a fala em silêncio;
-   - uma utterance longa única é cortada ou nem começa em varios navegadores;
-   - forçar uma voz antes de a lista de vozes carregar pode calar tudo. */
-var speechState = { token:0, btn:null, btnText:"", keepAlive:null, toastTimer:null, voices:[] };
+/* ============ Audio de leitura ============
+   Caminho principal: MP3 de verdade, frase a frase, tocado com o elemento
+   Audio. A voz do navegador (speechSynthesis) falhou em silencio no iPhone
+   da usuaria mesmo com as correcoes anteriores, entao ela virou so reserva:
+   se o Audio falhar, tentamos a voz do navegador; se os dois falharem,
+   mostramos um aviso claro em vez de silencio. */
+var speechState = { token:0, btn:null, btnText:"", keepAlive:null, toastTimer:null, voices:[], audio:null };
 function refreshVoices(){
   if(!("speechSynthesis" in window)) return;
   try{ speechState.voices = window.speechSynthesis.getVoices() || []; }catch(e){ speechState.voices = []; }
@@ -541,18 +548,66 @@ if("speechSynthesis" in window){
 function pickEnglishVoice(){
   refreshVoices();
   var voices = speechState.voices;
-  if(!voices.length) return null; /* lista vazia: não força voz, só o lang en-US */
+  if(!voices.length) return null;
   function langOf(v){ return String(v.lang||"").toLowerCase().replace("_","-"); }
   return voices.filter(function(v){ return langOf(v)==="en-us"; })[0]
       || voices.filter(function(v){ return langOf(v).indexOf("en-us")===0; })[0]
       || voices.filter(function(v){ return langOf(v).indexOf("en")===0; })[0]
       || null;
 }
-function splitSentences(text){
-  var clean = String(text||"").replace(/\s+/g," ").replace(/\.\.\./g,"…").trim();
+/* Limpa o texto para ser falado: sem markdown, sem reticencias, sem simbolos
+   que quebram a leitura. Fica so o texto em ingles que deve sair na voz. */
+function cleanForSpeech(text){
+  var t = String(text||"");
+  t = t.replace(/https?:\/\/\S+/g, " ");
+  t = t.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1");
+  t = t.replace(/`([^`]+)`/g, "$1");
+  t = t.replace(/^\s{0,3}#{1,6}\s+/gm, "");
+  t = t.replace(/^\s*[-*+>]\s+/gm, "");
+  t = t.replace(/^\s*\d+[.)]\s+/gm, "");
+  t = t.replace(/\.\.\.|\u2026/g, ", ");
+  t = t.replace(/[\u2014\u2013]/g, ", ");
+  t = t.replace(/["\u201c\u201d\u00ab\u00bb]/g, "");
+  t = t.replace(/[*#_`~^|\\<>{}[\]]/g, " ");
+  t = t.replace(/\s+/g, " ");
+  t = t.replace(/\s+([,.!?;:])/g, "$1");
+  t = t.replace(/,\s*([.!?])/g, "$1");
+  t = t.replace(/,\s*$/, "");
+  return t.trim();
+}
+/* Divide em frases curtas de ate cerca de 180 caracteres, o limite pratico
+   do servico de voz. Frases longas sao cortadas nas virgulas e, se ainda
+   assim passarem do limite, nas palavras. */
+function splitForSpeech(text){
+  var clean = cleanForSpeech(text);
   if(!clean) return [];
-  var parts = clean.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [clean];
-  return parts.map(function(p){ return p.trim(); }).filter(function(p){ return p.length>0; });
+  var sentences = clean.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [clean];
+  var chunks = [];
+  sentences.forEach(function(sentence){
+    sentence = sentence.trim();
+    if(!sentence) return;
+    if(sentence.length <= 180){ chunks.push(sentence); return; }
+    var clauses = sentence.match(/[^,;:]+[,;:]*\s*/g) || [sentence];
+    var current = "";
+    clauses.forEach(function(clause){
+      clause = clause.trim();
+      if(!clause) return;
+      while(clause.length > 180){
+        var cut = clause.lastIndexOf(" ", 180);
+        if(cut < 40) cut = 180;
+        if(current){ chunks.push(current); current = ""; }
+        chunks.push(clause.slice(0, cut).trim());
+        clause = clause.slice(cut).trim();
+      }
+      if(current && (current.length + 1 + clause.length) > 180){ chunks.push(current); current = clause; }
+      else current = current ? current + " " + clause : clause;
+    });
+    if(current) chunks.push(current);
+  });
+  return chunks.filter(function(c){ return c.length > 0; });
+}
+function ttsUrl(chunk){
+  return "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en&q=" + encodeURIComponent(chunk);
 }
 function showSpeechToast(msg){
   var el = $("speechToast");
@@ -571,58 +626,41 @@ function restoreSpeechButton(){
   speechState.btn = null; speechState.btnText = "";
   if(speechState.keepAlive){ clearInterval(speechState.keepAlive); speechState.keepAlive = null; }
 }
+function stopAudioElement(){
+  if(speechState.audio){
+    try{ speechState.audio.pause(); }catch(e){}
+    try{ speechState.audio.removeAttribute("src"); speechState.audio.load(); }catch(e){}
+    speechState.audio = null;
+  }
+}
 function stopSpeaking(){
   speechState.token++;
+  stopAudioElement();
   if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   restoreSpeechButton();
 }
-function speechUnavailable(){
-  var msg = "Este navegador não reproduz a voz do app. Abra o link direto no Safari ou no Chrome do aparelho e confira se ele não está no silencioso (no iPhone, o botão lateral). Enquanto isso, leia o texto em voz alta mesmo assim.";
+function speechFailed(opts){
+  restoreSpeechButton();
+  if(opts && opts.silent) return;
+  var msg = "Não consegui reproduzir o áudio agora. Confira sua conexão com a internet e o volume do aparelho, e toque em ouvir de novo. Se continuar sem som, abra o link direto no Safari ou no Chrome do aparelho.";
   showSpeechToast(msg);
   alertNotice("sessionNotice", msg);
 }
-function speak(text, rate, btn, opts){
-  opts = opts || {};
-  var sentences = splitSentences(text);
-  if(!sentences.length) return;
+/* Reserva: voz do navegador, frase a frase. So entra se o Audio falhar. */
+function speakWithBrowserVoice(chunks, rate, token, opts, delayFirst){
+  if(token !== speechState.token) return;
   if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
-    if(!opts.silent) speechUnavailable();
+    speechFailed(opts);
     return;
   }
   var synth = window.speechSynthesis;
-  var token = ++speechState.token;
-  var wasActive = false;
-  try{ wasActive = !!(synth.speaking || synth.pending); }catch(e){}
-  restoreSpeechButton();
-  if(btn){
-    speechState.btn = btn;
-    speechState.btnText = btn.textContent;
-    btn.textContent = "Falando...";
-    btn.classList.add("speaking");
-    btn.setAttribute("aria-pressed","true");
-  }
-  var remaining = sentences.length;
+  var remaining = chunks.length;
   var started = false;
-  function finish(){
-    if(token !== speechState.token) return;
-    restoreSpeechButton();
-  }
-  function fail(){
-    if(token !== speechState.token) return;
-    speechState.token++;
-    try{ synth.cancel(); }catch(e){}
-    restoreSpeechButton();
-    if(!opts.silent){
-      var msg = "Não consegui reproduzir o áudio agora. Confira se o aparelho não está no silencioso, suba o volume e toque em ouvir de novo. Se continuar sem som, abra o link direto no Safari ou no Chrome do aparelho.";
-      showSpeechToast(msg);
-      alertNotice("sessionNotice", msg);
-    }
-  }
   function enqueue(){
     if(token !== speechState.token) return;
     try{ synth.resume(); }catch(e){}
     var voice = pickEnglishVoice();
-    sentences.forEach(function(sentence){
+    chunks.forEach(function(sentence){
       var u = new SpeechSynthesisUtterance(sentence);
       u.lang = "en-US";
       u.rate = rate || 1;
@@ -632,51 +670,116 @@ function speak(text, rate, btn, opts){
       u.onstart = function(){ if(token===speechState.token) started = true; };
       u.onend = function(){
         if(token !== speechState.token) return;
-        started = true; /* terminou: não disparar o aviso de que não começou */
+        started = true;
         remaining--;
-        if(remaining<=0) finish();
+        if(remaining<=0) restoreSpeechButton();
       };
       u.onerror = function(ev){
         var err = ev && ev.error;
-        if(err==="interrupted" || err==="canceled") return; /* troca ou parada pedida por você */
-        fail();
+        if(err==="interrupted" || err==="canceled") return;
+        if(token !== speechState.token) return;
+        speechState.token++;
+        try{ synth.cancel(); }catch(e){}
+        speechFailed(opts);
       };
       synth.speak(u);
     });
-    /* Keep-alive: o Chrome corta falas longas sem pausar e retomar de tempos em tempos.
-       No iPhone isso atrapalha, então lá não aplicamos. */
     var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent||"");
     if(!isIOS && !speechState.keepAlive){
       speechState.keepAlive = setInterval(function(){
         if(token !== speechState.token){ clearInterval(speechState.keepAlive); speechState.keepAlive = null; return; }
-        try{
-          if(synth.speaking && !synth.paused){ synth.pause(); synth.resume(); }
-        }catch(e){}
+        try{ if(synth.speaking && !synth.paused){ synth.pause(); synth.resume(); } }catch(e){}
       }, 8000);
     }
-    /* Se nada começar em poucos segundos, avisa em vez de falhar em silêncio.
-       Nem todo navegador dispara onstart, então só avisamos se também não
-       houver fala em andamento nem na fila. */
     setTimeout(function(){
-      if(token !== speechState.token || started || opts.silent) return;
+      if(token !== speechState.token || started) return;
       var active = false;
       try{ active = !!(synth.speaking || synth.pending); }catch(e){}
-      if(!active){
-        restoreSpeechButton();
-        var msg = "O áudio não começou. Confira se o aparelho não está no silencioso e toque em ouvir de novo. Se continuar sem som, abra o link direto no Safari ou no Chrome do aparelho.";
-        showSpeechToast(msg);
-        alertNotice("sessionNotice", msg);
-      }
+      if(!active) speechFailed(opts);
     }, 2500);
   }
-  if(wasActive){
-    /* Troca de áudio: cancela e espera um instante antes de enfileirar.
-       Cancelar e falar no mesmo instante é o que cala o iOS Safari. */
-    try{ synth.cancel(); }catch(e){}
-    setTimeout(enqueue, 120);
-  } else {
-    enqueue();
+  /* Cancelar e falar no mesmo instante cala o iOS Safari: se havia fala
+     ativa cancelada agora ha pouco, espera um instante antes de enfileirar. */
+  if(delayFirst) setTimeout(enqueue, 120);
+  else enqueue();
+}
+function speak(text, rate, btn, opts){
+  opts = opts || {};
+  var chunks = splitForSpeech(text);
+  if(!chunks.length) return;
+  var token = ++speechState.token;
+  stopAudioElement();
+  var synthWasActive = false;
+  if("speechSynthesis" in window){
+    try{ synthWasActive = !!(window.speechSynthesis.speaking || window.speechSynthesis.pending); }catch(e){}
+    try{ window.speechSynthesis.cancel(); }catch(e){}
   }
+  restoreSpeechButton();
+  if(btn){
+    speechState.btn = btn;
+    speechState.btnText = btn.textContent;
+    btn.textContent = "Falando...";
+    btn.classList.add("speaking");
+    btn.setAttribute("aria-pressed","true");
+  }
+  var playRate = rate || 1;
+  var index = 0;
+  var fellBack = false;
+  function fallback(fromIndex){
+    if(fellBack || token !== speechState.token) return;
+    fellBack = true;
+    stopAudioElement();
+    speakWithBrowserVoice(chunks.slice(fromIndex), playRate, token, opts, synthWasActive);
+  }
+  function playNext(){
+    if(token !== speechState.token) return;
+    if(index >= chunks.length){ speechState.audio = null; restoreSpeechButton(); return; }
+    var current = index;
+    var audio;
+    try{ audio = new Audio(ttsUrl(chunks[current])); }
+    catch(e){ fallback(current); return; }
+    speechState.audio = audio;
+    audio.preload = "auto";
+    try{ audio.preservesPitch = true; }catch(e){}
+    function applyRate(){ try{ audio.playbackRate = playRate; }catch(e){} }
+    applyRate();
+    audio.addEventListener("loadedmetadata", applyRate);
+    audio.addEventListener("playing", applyRate);
+    var settled = false;
+    audio.addEventListener("ended", function(){
+      if(settled || token !== speechState.token) return;
+      settled = true;
+      index++;
+      playNext();
+    });
+    audio.addEventListener("error", function(){
+      if(settled || token !== speechState.token) return;
+      settled = true;
+      fallback(current);
+    });
+    /* Se o MP3 nao comecar em alguns segundos (rede travada, servico fora),
+       cai para a voz do navegador em vez de ficar mudo. */
+    setTimeout(function(){
+      if(settled || token !== speechState.token) return;
+      if(audio.paused && audio.currentTime === 0){
+        settled = true;
+        fallback(current);
+      }
+    }, 8000);
+    var playPromise;
+    try{ playPromise = audio.play(); }
+    catch(e){ if(!settled){ settled = true; fallback(current); } return; }
+    if(playPromise && typeof playPromise.catch === "function"){
+      playPromise.catch(function(){
+        if(settled || token !== speechState.token) return;
+        settled = true;
+        fallback(current);
+      });
+    }
+  }
+  /* play() da primeira frase sai de forma sincrona dentro do toque,
+     que e o que o iPhone exige para liberar o som. */
+  playNext();
 }
 function alertNotice(id, text, kind){
   var el = $(id); if(!el) return;
@@ -910,6 +1013,7 @@ function renderRecovery(){
   $("recoveryList").innerHTML = due.map(function(c){
     var open = !!revealed[c.id];
     return '<div class="chunk-card"><div class="chunk-en" lang="en">'+esc(c.en)+'</div>'+
+      '<div style="margin-top:8px"><button class="btn" style="min-height:36px;padding:4px 12px" data-speak="'+esc(c.example||c.en)+'">Ouvir</button></div>'+
       (open ? '<div class="chunk-pt">'+esc(c.pt||"")+'</div>'+(c.example?'<div class="small muted" lang="en">Ex.: '+esc(c.example)+'</div>':"")
             : '<div class="btn-row"><button class="btn" data-reveal="'+c.id+'">Já falei minha frase - revelar</button></div>')+
       (open ? '<div class="review-row"><button class="btn danger" data-review="travei" data-id="'+c.id+'">Travei</button>'+
@@ -997,6 +1101,7 @@ $("btnAddChunkStage4").addEventListener("click", function(){
 });
 $("btnSpeakNormal").addEventListener("click", function(){ speak(planInfo().week.shadow, 1, $("btnSpeakNormal")); });
 $("btnSpeakSlow").addEventListener("click", function(){ speak(planInfo().week.shadow, 0.72, $("btnSpeakSlow")); });
+$("btnTestAudio").addEventListener("click", function(){ speak("Hello, Renata. Your English audio is working. Let us practice speaking today.", 0.95, $("btnTestAudio")); });
 $("btnSpeakStop").addEventListener("click", function(){ stopSpeaking(); alertNotice("sessionNotice","Voz parada. Toque em Ouvir normal ou Ouvir devagar quando quiser retomar.","teal"); });
 $("coachMode").addEventListener("change", function(){ $("coachMode").dataset.touched="1"; });
 
