@@ -329,6 +329,11 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;padding:10px 16px 26
     <div class="chart" id="weekChart"></div>
   </div>
   <div class="card">
+    <h2>Dias do plano e dias perdidos</h2>
+    <p class="muted small">Aqui ficam todos os dias desde o início do plano. Dia sem sessão registrada aparece como pendente, e você pode voltar e fazer esse dia quando quiser. Ao concluir, ele é salvo na data original do plano.</p>
+    <div id="planDaysList"></div>
+  </div>
+  <div class="card">
     <h2>Histórico de sessões</h2>
     <p class="muted small">Toque numa sessão para ver transcrição, correção do coach e suas anotações.</p>
     <div id="historyList"></div>
@@ -515,6 +520,15 @@ save();
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmtDate(ds){ var p=ds.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function planInfoFor(ds){
+  var p = ds.split("-");
+  var d = new Date(+p[0], +p[1]-1, +p[2]);
+  var dayNumber = diffDays(state.settings.startDate, ds) + 1;
+  var weekNumber = Math.max(1, Math.ceil(Math.max(1,dayNumber)/7));
+  var phaseIdx = weekNumber<=4?0 : weekNumber<=8?1 : weekNumber<=12?2 : 3;
+  var dow = (d.getDay()+6)%7;
+  return { date:ds, dayNumber:dayNumber, weekNumber:weekNumber, phaseIdx:phaseIdx, dow:dow, week:WEEK[dow] };
+}
 function planInfo(){
   var t = todayStr();
   var dayNumber = diffDays(state.settings.startDate, t) + 1;
@@ -946,8 +960,10 @@ function renderToday(){
     first7 +
     (doneToday ? '<div class="notice teal">Sessão de hoje já registrada. Se quiser, faça uma segunda rodada curta ou revise seus chunks.</div>' : "")+
     '<div class="btn-row"><button class="btn primary" id="btnStartToday">Começar os 30 minutos</button>'+
-    '<button class="btn" id="btnReviewToday">Revisar chunks de hoje ('+dueChunks().length+')</button></div>';
-  $("btnStartToday").addEventListener("click", function(){ gotoView("sessao"); });
+    '<button class="btn" id="btnReviewToday">Revisar chunks de hoje ('+dueChunks().length+')</button>'+
+    '<button class="btn" id="btnMissedDays">Dias perdidos e histórico</button></div>';
+  $("btnStartToday").addEventListener("click", function(){ startSessionForDate(todayStr()); });
+  $("btnMissedDays").addEventListener("click", function(){ gotoView("progresso"); });
   $("btnReviewToday").addEventListener("click", function(){ gotoView("chunks"); $("chunkFilter").value="revisar"; renderChunks(); });
 
   var totalDaysFluency = Math.max(1, diffDays(state.settings.startDate,"2027-03-13"));
@@ -1079,12 +1095,32 @@ function renderProgress(){
     bars += '<div class="bar-col"><div class="val">'+mins+' min</div><div class="bar" style="height:'+h+'%"></div><div class="lab">'+labels[dow]+'<br>'+p[2]+'/'+p[1]+'</div></div>';
   }
   $("weekChart").innerHTML = bars;
+  var planDays = [];
+  var cursor = state.settings.startDate;
+  var today = todayStr();
+  while(cursor <= today){
+    planDays.push(cursor);
+    cursor = addDays(cursor, 1);
+  }
+  $("planDaysList").innerHTML = planDays.slice().reverse().map(function(ds){
+    var inf = planInfoFor(ds);
+    var done = state.sessions.some(function(x){ return x.date===ds && !x.partial; });
+    var partial = !done && state.sessions.some(function(x){ return x.date===ds; });
+    var status = done ? '<span class="tag">feito</span>' : (partial ? '<span class="tag gold">parcial</span>' : (ds===today ? '<span class="tag lilac">hoje</span>' : '<span class="tag gold">pendente</span>'));
+    var label = done ? "Refazer este dia" : (ds===today ? "Fazer hoje" : "Fazer este dia");
+    return '<div class="chunk-card"><strong>Dia '+Math.max(1,inf.dayNumber)+' - '+fmtDate(ds)+'</strong> '+status+
+      '<div class="muted small">'+esc(inf.week.day)+' - '+esc(inf.week.theme)+' - Semana '+inf.weekNumber+'</div>'+
+      '<div class="btn-row"><button class="btn'+(done?"":" primary")+'" data-planday="'+ds+'">'+label+'</button></div></div>';
+  }).join("");
+  $("planDaysList").querySelectorAll("[data-planday]").forEach(function(b){
+    b.addEventListener("click", function(){ startSessionForDate(b.dataset.planday); });
+  });
   if(!state.sessions.length){
     $("historyList").innerHTML = '<div class="empty">Nenhuma sessão registrada ainda.<br>Faça a sessão de hoje e ela aparece aqui, com transcrição e correção do coach.</div>';
     return;
   }
   $("historyList").innerHTML = state.sessions.slice().reverse().map(function(s){
-    return '<details class="history"><summary>'+fmtDate(s.date)+' - '+esc(s.theme||"Sessão")+' <span class="tag">'+(s.minutes||0)+' min</span>'+(s.partial?' <span class="tag gold">parcial</span>':"")+'</summary>'+
+    return '<details class="history"><summary>'+fmtDate(s.date)+' - '+esc(s.theme||"Sessão")+' <span class="tag">'+(s.minutes||0)+' min</span>'+(s.partial?' <span class="tag gold">parcial</span>':"")+(s.madeUp?' <span class="tag lilac">reposição</span>':"")+'</summary>'+
       (s.notes ? '<p><strong>Seus registros:</strong></p><pre>'+esc(s.notes)+'</pre>' : "")+
       (s.transcript ? '<p><strong>Transcrição da conversa:</strong></p><pre>'+esc(s.transcript)+'</pre>' : "")+
       (s.feedback ? '<p><strong>Correção do coach:</strong></p><pre>'+esc(s.feedback)+'</pre>' : "")+
@@ -1108,13 +1144,26 @@ var STAGES = [
   {name:"Registro", minutes:3}
 ];
 var session = { stage:0, remaining:STAGES[0].minutes*60, running:false, timer:null, elapsed:0, saved:false };
+var sessionDate = todayStr();
+function startSessionForDate(ds){
+  pauseTimer();
+  sessionDate = ds;
+  session = { stage:0, remaining:STAGES[0].minutes*60, running:false, timer:null, elapsed:0, saved:false };
+  chat = []; feedbackText = ""; revealed = {};
+  var notes = $("sessionNotes"); if(notes) notes.value = "";
+  var fb = $("feedbackBox"); if(fb) fb.innerHTML = "";
+  delete $("coachMode").dataset.touched;
+  renderAll();
+  gotoView("sessao");
+  alertNotice("sessionNotice", ds===todayStr() ? "Sessão de hoje pronta. Toque em Iniciar cronômetro quando começar." : "Você voltou para o dia "+fmtDate(ds)+". Faça a sessão completa e ela será salva nessa data do plano.", "teal");
+}
 var chat = [];        /* {role:"user"|"model", text} */
 var feedbackText = "";
 var revealed = {};
 
 function renderSessionHead(){
-  var info = planInfo(), w = info.week;
-  $("sessionTitle").textContent = "Sessão de hoje - dia "+Math.max(1,info.dayNumber);
+  var info = planInfoFor(sessionDate), w = info.week;
+  $("sessionTitle").textContent = (sessionDate===todayStr() ? "Sessão de hoje" : "Sessão de reposição - "+fmtDate(sessionDate))+" - dia "+Math.max(1,info.dayNumber);
   $("sessionThemeTag").textContent = w.day+" - "+w.theme;
   $("sessionIntro").textContent = w.desc+" Cronômetro por etapa: 5 + 8 + 14 + 3 = 30 minutos. Você pode pausar, pular uma etapa ou encerrar salvando o parcial.";
   $("stepper").innerHTML = STAGES.map(function(s,i){
@@ -1130,7 +1179,7 @@ function renderSessionHead(){
   }).join("");
   $("shadowingChips").querySelectorAll("[data-shadowchunk]").forEach(function(b){
     b.addEventListener("click", function(){
-      var c = planInfo().week.shadowChunks[+b.dataset.shadowchunk];
+      var c = planInfoFor(sessionDate).week.shadowChunks[+b.dataset.shadowchunk];
       if(addChunk(c[0], c[1], "")){ b.textContent = c[0]+" - já no banco"; b.classList.add("added"); b.disabled = true; renderAll(); }
     });
   });
@@ -1204,10 +1253,10 @@ function transcriptText(){
 }
 function saveSession(partial){
   if(session.saved) return;
-  var info = planInfo();
+  var info = planInfoFor(sessionDate);
   var minutes = Math.max(session.elapsed>20?1:0, Math.round(session.elapsed/60));
   state.sessions.push({
-    id:uid(), date:todayStr(), minutes:minutes, theme:info.week.theme, mode:$("coachMode").value,
+    id:uid(), date:sessionDate, completedAt:todayStr(), madeUp:sessionDate<todayStr(), minutes:minutes, theme:info.week.theme, mode:$("coachMode").value,
     partial:!!partial, notes:$("sessionNotes").value.trim(),
     transcript:transcriptText(), feedback:feedbackText
   });
@@ -1233,8 +1282,8 @@ $("btnAddChunkStage4").addEventListener("click", function(){
     alertNotice("stage4Notice","Chunk guardado no banco. Ele volta para revisão amanhã.","teal"); renderAll(); }
   else alertNotice("stage4Notice","Escreva o chunk em inglês. Se já estiver no banco, não duplicamos.");
 });
-$("btnSpeakNormal").addEventListener("click", function(){ speak(planInfo().week.shadow, 1, $("btnSpeakNormal")); });
-$("btnSpeakSlow").addEventListener("click", function(){ speak(planInfo().week.shadow, 0.72, $("btnSpeakSlow")); });
+$("btnSpeakNormal").addEventListener("click", function(){ speak(planInfoFor(sessionDate).week.shadow, 1, $("btnSpeakNormal")); });
+$("btnSpeakSlow").addEventListener("click", function(){ speak(planInfoFor(sessionDate).week.shadow, 0.72, $("btnSpeakSlow")); });
 $("btnTestAudio").addEventListener("click", function(){ speak("What drove the improvement was a simpler checkout and faster delivery.", 0.95, $("btnTestAudio"), { noticeId:"audioNotice" }); });
 $("btnSpeakStop").addEventListener("click", function(){ stopSpeaking(); alertNotice("sessionNotice","Voz parada. Toque em Ouvir normal ou Ouvir devagar quando quiser retomar.","teal"); });
 $("coachMode").addEventListener("change", function(){ $("coachMode").dataset.touched="1"; });
